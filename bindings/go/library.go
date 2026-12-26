@@ -126,11 +126,13 @@ var waiting struct {
 }
 
 // done is the one tradersdk_done of this package. It runs on a thread of the library.
+// The library reads no result, but on Windows Go takes only a function that has one.
 var done = sync.OnceValue(func() uintptr {
-	return purego.NewCallback(func(context uintptr, status int32, text *byte) {
+	return purego.NewCallback(func(context uintptr, status int32, text *byte) uintptr {
 		if call, found := waiting.calls.LoadAndDelete(context); found {
 			call.(chan result) <- result{status, copied(text)}
 		}
+		return 0
 	})
 })
 

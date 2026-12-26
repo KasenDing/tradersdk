@@ -36,7 +36,7 @@ cd "$work"
 archive="tradersdk-c-$version-$platform"
 case "$platform" in
     win-*)
-        unzip -q "$root/dist/$archive.zip"
+        "$python" -m zipfile -e "$root/dist/$archive.zip" .
         library="$work/$archive/lib/tradersdk.dll"
         link=("$library")
         ;;
