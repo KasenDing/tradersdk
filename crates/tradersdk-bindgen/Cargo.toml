@@ -2,6 +2,7 @@
 name = "tradersdk-bindgen"
 version.workspace = true
 edition = "2021"
+license = "MIT"
 publish = false
 description = "Writes the types and calls of the packages for other languages"
 

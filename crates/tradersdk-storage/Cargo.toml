@@ -2,6 +2,7 @@
 name = "tradersdk-storage"
 version = "0.2.0"
 edition = "2021"
+license = "MIT"
 description = "Storage and caching utilities for tradersdk — memory cache, file persistence, PnL tracking"
 
 [dependencies]

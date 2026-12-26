@@ -12,7 +12,7 @@ import java.util.List;
  */
 public final class Exchange implements AutoCloseable {
     /** Version of this package and of the library that it loads. */
-    public static final String VERSION = "0.13.0";
+    public static final String VERSION = "0.14.0";
 
     private final Client client;
 

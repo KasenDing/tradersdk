@@ -23,14 +23,14 @@ fmt.Println(ticker.Last)
 ## Install
 
 ```bash
-go get github.com/suenot/tradersdk/bindings/go@v0.13.0
+go get github.com/suenot/tradersdk/bindings/go@v0.14.0
 ```
 
-The module needs the library of the same version. Download it from the [release](https://github.com/suenot/tradersdk/releases/tag/v0.13.0) and tell your program where it is:
+The module needs the library of the same version. Download it from the [release](https://github.com/suenot/tradersdk/releases/tag/v0.14.0) and tell your program where it is:
 
 ```bash
-curl -L https://github.com/suenot/tradersdk/releases/download/v0.13.0/tradersdk-c-0.13.0-linux-x64.tar.gz | tar -xz
-export TRADERSDK_LIBRARY="$PWD/tradersdk-c-0.13.0-linux-x64/lib/libtradersdk.so"
+curl -L https://github.com/suenot/tradersdk/releases/download/v0.14.0/tradersdk-c-0.14.0-linux-x64.tar.gz | tar -xz
+export TRADERSDK_LIBRARY="$PWD/tradersdk-c-0.14.0-linux-x64/lib/libtradersdk.so"
 ```
 
 There are archives for `linux-x64`, `linux-arm64` (glibc 2.28 or newer), `osx-arm64`, `osx-x64` (macOS 11 or newer) and `win-x64`. For another platform [build it from the repository](https://github.com/suenot/tradersdk/blob/main/docs/BINDINGS.md#build-from-the-repository).

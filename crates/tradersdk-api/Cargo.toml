@@ -2,6 +2,7 @@
 name = "tradersdk-api"
 version.workspace = true
 edition = "2021"
+license = "MIT"
 description = "HTTP API server for tradersdk — exchange adapter testing"
 
 [[bin]]
