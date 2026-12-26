@@ -377,6 +377,10 @@ Pre-1.0. The trait is stable in shape but not yet frozen — minor releases may
 break it while adapter coverage fills in. Pin a tag if that matters to you:
 `tradersdk = { git = "https://github.com/suenot/tradersdk", tag = "v0.13.0" }`.
 
+## Contributing
+
+No exchange account and no key are needed: the tests run on a local mock server. [CONTRIBUTING.md](CONTRIBUTING.md) says where to start and how to check a change.
+
 ## License
 
 MIT
