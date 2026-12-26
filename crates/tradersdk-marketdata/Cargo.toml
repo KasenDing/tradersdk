@@ -2,6 +2,7 @@
 name = "tradersdk-marketdata"
 version = "0.4.0"
 edition = "2021"
+license = "MIT"
 description = "All tickers of an exchange market in one HTTP call, driven by declarative JSON specs"
 build = "build.rs"
 

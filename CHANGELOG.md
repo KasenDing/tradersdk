@@ -3,6 +3,15 @@
 All notable changes to TraderSDK. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [SemVer](https://semver.org/), single source `Cargo.toml` of the `tradersdk` package.
 
 ## [Unreleased]
+
+## [0.14.0] - 2026-12-26
+TraderSDK now works from Python, JavaScript, Go, C#, Java and C, not only from Rust. Every package has all 24 exchanges, every call and both streams, with the types of its language. The connections, signatures and order checks stay in Rust, so all languages behave the same.
+
+The packages are files of this release. PyPI, npm, NuGet and Maven Central do not have them yet (#259). The guide of each package shows the install command. Orders of these packages have been tested on a mock exchange, not on real accounts.
+
+Code that uses the old Python classes for Bybit and BingX needs a change, see "Removed".
+
+New crate versions: core 0.12.0.
 ### Added
 - A Python package for all 24 exchanges with every call of the `Exchange` trait, the account stream and the market stream. It works with asyncio, has complete types and exact amounts. (#246)
 - An npm package for Node.js and Bun with the same exchanges, calls and streams. Its types cover every field, and `import` and `require` both work. (#247)
@@ -12,6 +21,8 @@ All notable changes to TraderSDK. Format: [Keep a Changelog](https://keepachange
 - A C library with one header, on which any other language can build. (#245)
 - Every release has ready files of these packages for Linux, macOS and Windows, so an install needs no Rust. Each is checked by a trade on a mock exchange before it is published, and `gh attestation verify` shows that it was built from this repository. (#251)
 - `bindings/contract.json` describes every call, stream and type of the packages as JSON Schema. (#245)
+- `ErrorKind::InvalidRequest`: a parameter of the call is missing, misspelled or out of range, and nothing was sent. (#245)
+- A [contributing guide](CONTRIBUTING.md). No exchange account and no key are needed to work on TraderSDK. (#260)
 ### Changed
 - `scripts/generate_types.sh` writes the JSON schemas and the types of the language packages. Before, it wrote Pydantic models into a folder next to the repository. (#246)
 ### Removed

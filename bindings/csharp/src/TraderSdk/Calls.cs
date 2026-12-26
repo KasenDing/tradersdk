@@ -12,7 +12,7 @@ namespace TraderSdk;
 public sealed partial class Exchange
 {
     /// <summary>Version of this package and of the library that it loads.</summary>
-    public const string SdkVersion = "0.13.0";
+    public const string SdkVersion = "0.14.0";
 
     /// <summary>Sets up one market of one exchange. Nothing is sent yet.</summary>
     /// <param name="name">Name of the exchange, for example <c>bybit</c>.</param>

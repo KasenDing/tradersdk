@@ -19,7 +19,7 @@ console.log(ticker.last);
 Node.js 20 or later, or Bun. The package is not on npm yet. Take it from the release:
 
 ```bash
-npm install https://github.com/suenot/tradersdk/releases/download/v0.13.0/tradersdk-0.13.0.tgz
+npm install https://github.com/suenot/tradersdk/releases/download/v0.14.0/tradersdk-0.14.0.tgz
 ```
 
 It works on Linux with glibc 2.28 or newer (x86-64, arm64), macOS 11 or newer and Windows (x86-64). For another platform [build it from the repository](https://github.com/suenot/tradersdk/blob/main/docs/BINDINGS.md#build-from-the-repository).
