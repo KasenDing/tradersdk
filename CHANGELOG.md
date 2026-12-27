@@ -5,7 +5,7 @@ All notable changes to TraderSDK. Format: [Keep a Changelog](https://keepachange
 ## [Unreleased]
 
 ## [0.15.0] - 2026-12-27
-One Trading joins the market data, the first exchange added by an outside contributor. Thank you, [@Ribeiro-MD](https://github.com/Ribeiro-MD).
+The market data covers One Trading, a European exchange. Thank you, [@Ribeiro-MD](https://github.com/Ribeiro-MD), for adding it.
 
 New crate versions: marketdata 0.5.0.
 ### Added
