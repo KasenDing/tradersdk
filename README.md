@@ -375,7 +375,7 @@ async with Exchange("bybit", "swap") as exchange:
 
 Pre-1.0. The trait is stable in shape but not yet frozen — minor releases may
 break it while adapter coverage fills in. Pin a tag if that matters to you:
-`tradersdk = { git = "https://github.com/suenot/tradersdk", tag = "v0.14.0" }`.
+`tradersdk = { git = "https://github.com/suenot/tradersdk", tag = "v0.15.0" }`.
 
 ## Contributing
 
