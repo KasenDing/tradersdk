@@ -3,8 +3,13 @@
 All notable changes to TraderSDK. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [SemVer](https://semver.org/), single source `Cargo.toml` of the `tradersdk` package.
 
 ## [Unreleased]
+
+## [0.15.0] - 2026-12-27
+The market data covers One Trading, a European exchange. Thank you, [@Ribeiro-MD](https://github.com/Ribeiro-MD), for adding it.
+
+New crate versions: marketdata 0.5.0.
 ### Added
-- `tradersdk-marketdata` reads the prices and 24h volumes of One Trading, spot and perpetuals. (#262)
+- `tradersdk-marketdata` reads the prices and 24h volumes of One Trading, spot and perpetuals. (#262, by @Ribeiro-MD)
 
 ## [0.14.0] - 2026-12-26
 TraderSDK now works from Python, JavaScript, Go, C#, Java and C, not only from Rust. Every package has all 24 exchanges, every call and both streams, with the types of its language. The connections, signatures and order checks stay in Rust, so all languages behave the same.

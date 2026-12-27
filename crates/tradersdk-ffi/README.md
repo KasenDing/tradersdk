@@ -4,8 +4,8 @@ One library file and one header give C, and every language that can load a C lib
 24 exchanges of [tradersdk](https://github.com/suenot/tradersdk).
 
 ```bash
-curl -L https://github.com/suenot/tradersdk/releases/download/v0.14.0/tradersdk-c-0.14.0-linux-x64.tar.gz | tar -xz
-cd tradersdk-c-0.14.0-linux-x64
+curl -L https://github.com/suenot/tradersdk/releases/download/v0.15.0/tradersdk-c-0.15.0-linux-x64.tar.gz | tar -xz
+cd tradersdk-c-0.15.0-linux-x64
 cc -I include your_program.c -L lib -ltradersdk -Wl,-rpath,"$PWD/lib"
 ```
 

@@ -9,7 +9,7 @@ import (
 )
 
 // Version of this package and of the library that it loads.
-const Version = "0.14.0"
+const Version = "0.15.0"
 
 // ExchangeName is the name of an exchange.
 type ExchangeName string
