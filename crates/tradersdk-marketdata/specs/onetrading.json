@@ -1,0 +1,37 @@
+{
+  "exchange": "onetrading",
+  "cmc": "one-trading",
+  "markets": [
+    {
+      "market": "spot",
+      "url": "https://api.onetrading.com/fast/v1/market-ticker",
+      "shape": "objects",
+      "symbol": "instrument_code",
+      "last": "last_price",
+      "base_vol": "base_volume",
+      "quote_vol": "quote_volume",
+      "only": {
+        "path": "type",
+        "equals": [
+          "SPOT"
+        ]
+      },
+      "note": "one list for spot and perpetuals (*_P); global_volume is not the volume of One Trading"
+    },
+    {
+      "market": "swap",
+      "url": "https://api.onetrading.com/fast/v1/market-ticker",
+      "shape": "objects",
+      "symbol": "instrument_code",
+      "last": "last_price",
+      "base_vol": "base_volume",
+      "quote_vol": "quote_volume",
+      "only": {
+        "suffix": [
+          "_P"
+        ]
+      },
+      "note": "the same list as spot; perpetuals have the type DATED_FUTURE, EQUITY_FUTURE or EQUITY_INDEX_FUTURE; last_price is 0 without a trade in 24 hours"
+    }
+  ]
+}
