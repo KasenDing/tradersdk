@@ -36,6 +36,10 @@ pub struct ExchangeConfig {
     /// Broker for whom the exchange counts the orders. Only KuCoin reads it.
     #[serde(default, deserialize_with = "partner")]
     pub partner: Option<Partner>,
+    /// Trade on paper money at sandbox.marketmaker.cc: Binance, Bybit and OKX.
+    /// The sandbox API key is also the secret, and the passphrase for OKX.
+    #[serde(default)]
+    pub sandbox: bool,
 }
 
 /// API key of an account.
@@ -119,6 +123,9 @@ impl ExchangeConfig {
                 Some(passphrase) => credentials.with_passphrase(passphrase),
                 None => credentials,
             });
+        }
+        if self.sandbox {
+            config = config.sandbox();
         }
         if let Some(host) = self.http_host {
             config = config.http_host(host);

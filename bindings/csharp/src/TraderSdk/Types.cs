@@ -91,7 +91,8 @@ internal sealed record ExchangeConfig(
     [property: JsonPropertyName("testnet")] bool Testnet,
     [property: JsonPropertyName("http_host")] string? HttpHost,
     [property: JsonPropertyName("ws_host")] string? WsHost,
-    [property: JsonPropertyName("partner")] Partner? Partner);
+    [property: JsonPropertyName("partner")] Partner? Partner,
+    [property: JsonPropertyName("sandbox")] bool Sandbox);
 
 /// <summary>Market type for trading.</summary>
 [JsonConverter(typeof(JsonStringEnumConverter<MarketType>))]

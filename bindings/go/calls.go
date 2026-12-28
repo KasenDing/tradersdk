@@ -20,6 +20,10 @@ type ExchangeOptions struct {
 
 	// Broker for whom the exchange counts the orders. Only KuCoin reads it.
 	Partner *Partner `json:"partner,omitempty"`
+
+	// Trade on paper money at sandbox.marketmaker.cc: Binance, Bybit and OKX. The sandbox
+	// API key is also the secret, and the passphrase for OKX.
+	Sandbox bool `json:"sandbox,omitempty"`
 }
 
 // Open sets up one market of one exchange. Nothing is sent yet.

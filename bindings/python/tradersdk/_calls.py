@@ -53,6 +53,7 @@ class Exchange(Connection):
         http_host: Optional[str] = None,
         ws_host: Optional[str] = None,
         partner: Optional[Partner] = None,
+        sandbox: bool = False,
     ) -> None:
         """Settings of one market of one exchange.
 
@@ -68,6 +69,9 @@ class Exchange(Connection):
                 exchange.
             partner: Broker for whom the exchange counts the orders. Only KuCoin
                 reads it.
+            sandbox: Trade on paper money at sandbox.marketmaker.cc: Binance,
+                Bybit and OKX. The sandbox API key is also the secret, and the
+                passphrase for OKX.
         """
         super().__init__(
             {
@@ -78,6 +82,7 @@ class Exchange(Connection):
                 "http_host": http_host,
                 "ws_host": ws_host,
                 "partner": partner,
+                "sandbox": sandbox,
             }
         )
 

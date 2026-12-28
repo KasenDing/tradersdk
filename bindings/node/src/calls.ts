@@ -43,6 +43,11 @@ export interface ExchangeOptions {
   ws_host?: string | null | undefined;
   /** Broker for whom the exchange counts the orders. Only KuCoin reads it. */
   partner?: Partner | null | undefined;
+  /**
+   * Trade on paper money at sandbox.marketmaker.cc: Binance, Bybit and OKX. The
+   * sandbox API key is also the secret, and the passphrase for OKX.
+   */
+  sandbox?: boolean | undefined;
 }
 
 export interface OrderBookOptions {

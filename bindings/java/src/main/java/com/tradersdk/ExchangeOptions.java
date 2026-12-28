@@ -9,16 +9,19 @@ package com.tradersdk;
  * @param httpHost Scheme and host to use instead of the REST host of the exchange.
  * @param wsHost Scheme and host to use instead of the WebSocket host of the exchange.
  * @param partner Broker for whom the exchange counts the orders. Only KuCoin reads it.
+ * @param sandbox Trade on paper money at sandbox.marketmaker.cc: Binance, Bybit and OKX. The
+ *     sandbox API key is also the secret, and the passphrase for OKX.
  */
 public record ExchangeOptions(
         Credentials credentials,
         Boolean testnet,
         String httpHost,
         String wsHost,
-        Partner partner) {
+        Partner partner,
+        Boolean sandbox) {
     /** Sets only what must be given. */
     public ExchangeOptions() {
-        this(null, null, null, null, null);
+        this(null, null, null, null, null, null);
     }
 
     /**
@@ -28,7 +31,7 @@ public record ExchangeOptions(
      * @return the copy
      */
     public ExchangeOptions withCredentials(Credentials credentials) {
-        return new ExchangeOptions(credentials, testnet, httpHost, wsHost, partner);
+        return new ExchangeOptions(credentials, testnet, httpHost, wsHost, partner, sandbox);
     }
 
     /**
@@ -38,7 +41,7 @@ public record ExchangeOptions(
      * @return the copy
      */
     public ExchangeOptions withTestnet(boolean testnet) {
-        return new ExchangeOptions(credentials, testnet, httpHost, wsHost, partner);
+        return new ExchangeOptions(credentials, testnet, httpHost, wsHost, partner, sandbox);
     }
 
     /**
@@ -48,7 +51,7 @@ public record ExchangeOptions(
      * @return the copy
      */
     public ExchangeOptions withHttpHost(String httpHost) {
-        return new ExchangeOptions(credentials, testnet, httpHost, wsHost, partner);
+        return new ExchangeOptions(credentials, testnet, httpHost, wsHost, partner, sandbox);
     }
 
     /**
@@ -58,7 +61,7 @@ public record ExchangeOptions(
      * @return the copy
      */
     public ExchangeOptions withWsHost(String wsHost) {
-        return new ExchangeOptions(credentials, testnet, httpHost, wsHost, partner);
+        return new ExchangeOptions(credentials, testnet, httpHost, wsHost, partner, sandbox);
     }
 
     /**
@@ -68,6 +71,17 @@ public record ExchangeOptions(
      * @return the copy
      */
     public ExchangeOptions withPartner(Partner partner) {
-        return new ExchangeOptions(credentials, testnet, httpHost, wsHost, partner);
+        return new ExchangeOptions(credentials, testnet, httpHost, wsHost, partner, sandbox);
+    }
+
+    /**
+     * Copies this with another value.
+     *
+     * @param sandbox Trade on paper money at sandbox.marketmaker.cc: Binance, Bybit and OKX.
+     *     The sandbox API key is also the secret, and the passphrase for OKX.
+     * @return the copy
+     */
+    public ExchangeOptions withSandbox(boolean sandbox) {
+        return new ExchangeOptions(credentials, testnet, httpHost, wsHost, partner, sandbox);
     }
 }

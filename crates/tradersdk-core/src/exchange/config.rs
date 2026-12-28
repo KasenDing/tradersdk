@@ -8,6 +8,12 @@ use std::sync::{Arc, Mutex, PoisonError};
 
 use super::InstrumentCache;
 
+/// The public sandbox of marketmaker.cc: the APIs of Binance, Bybit and OKX on
+/// paper money.
+pub const SANDBOX_HTTP_HOST: &str = "https://sandbox-api.marketmaker.cc";
+/// Where the sandbox serves WebSockets.
+pub const SANDBOX_WS_HOST: &str = "wss://sandbox-api.marketmaker.cc";
+
 /// Settings of one adapter instance.
 ///
 /// Adapters and market streams made from clones of one config share the list
@@ -146,6 +152,26 @@ impl ExchangeConfig {
         self
     }
 
+    /// Trade on paper money at <https://sandbox.marketmaker.cc>.
+    ///
+    /// REST requests and WebSockets go to the sandbox, which answers as
+    /// Binance, Bybit or OKX. Its API key is also the secret, and the
+    /// passphrase for OKX. Do not give it the key of a real account.
+    ///
+    /// ```
+    /// use tradersdk_core::exchange::ExchangeConfig;
+    /// use tradersdk_core::models::MarketType;
+    /// use tradersdk_core::secret::Credentials;
+    ///
+    /// let config = ExchangeConfig::new(MarketType::Spot)
+    ///     // OKX takes the key as the passphrase too.
+    ///     .credentials(Credentials::new("mk_live_key", "mk_live_key").with_passphrase("mk_live_key"))
+    ///     .sandbox();
+    /// ```
+    pub fn sandbox(self) -> Self {
+        self.http_host(SANDBOX_HTTP_HOST).ws_host(SANDBOX_WS_HOST)
+    }
+
     /// Have the orders counted for a broker, where the adapter supports it.
     pub fn partner(mut self, partner: Partner) -> Self {
         self.partner = Some(partner);
@@ -227,6 +253,19 @@ mod tests {
         assert_eq!(
             config.ws_url("wss://ws.example.com/v5"),
             "wss://ws.example.com/v5"
+        );
+    }
+
+    #[test]
+    fn sandbox_replaces_both_hosts() {
+        let config = ExchangeConfig::new(MarketType::Spot).sandbox();
+        assert_eq!(
+            config.http_url("https://api.binance.com/api/v3/order"),
+            "https://sandbox-api.marketmaker.cc/api/v3/order"
+        );
+        assert_eq!(
+            config.ws_url("wss://ws-api.binance.com:443/ws-api/v3"),
+            "wss://sandbox-api.marketmaker.cc/ws-api/v3"
         );
     }
 
