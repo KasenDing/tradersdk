@@ -12,6 +12,10 @@ type ExchangeOptions struct {
 	// Use the test environment. An exchange without one is an error.
 	Testnet bool `json:"testnet,omitempty"`
 
+	// Trade on paper money at sandbox.marketmaker.cc: Binance, Bybit and OKX. The sandbox
+	// API key is also the secret, and the passphrase for OKX.
+	Sandbox bool `json:"sandbox,omitempty"`
+
 	// Scheme and host to use instead of the REST host of the exchange.
 	HTTPHost string `json:"http_host,omitempty"`
 

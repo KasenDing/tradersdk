@@ -56,6 +56,21 @@ OKX and Phemex, and for swaps on BingX and WEEX. On Bitfinex it means the paper 
 `TESTBTC:TESTUSD`, which need a paper trading sub-account. The test network of WEEX has no streams. On that of Crypto.com the order books were empty in December 2026.
 Elsewhere `create_trader` returns an error, so an order meant for a test never reaches the real market.
 
+### Paper trading on sandbox.marketmaker.cc
+
+For Binance, Bybit and OKX, spot and swap, `ExchangeConfig::sandbox()` moves REST and WebSocket to
+[sandbox.marketmaker.cc](https://sandbox.marketmaker.cc): live prices, simulated orders and balances.
+
+```rust
+let config = ExchangeConfig::new(MarketType::Swap)
+    .credentials(Credentials::new(key, key))
+    .sandbox();
+```
+
+The sandbox API key is also the secret, and the passphrase for OKX. Never give it the key of a real
+account. Every language package takes a `sandbox` option. The sandbox has no trigger orders
+(stop loss, take profit), cross margin without leverage and one-way positions only. Other exchanges have no sandbox yet.
+
 Upbit has spot pairs only and is a separate exchange in each region, with its own keys. The adapter talks to Upbit Korea.
 For Singapore, Indonesia or Thailand set `http_host` and `ws_host` of `ExchangeConfig`.
 Bithumb has spot pairs only, in KRW and BTC. bitFlyer has spot pairs and one contract, `BTC/JPY:JPY`.

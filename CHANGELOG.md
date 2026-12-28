@@ -6,6 +6,7 @@ All notable changes to TraderSDK. Format: [Keep a Changelog](https://keepachange
 Thank you, [@Hafnium-Chen](https://github.com/Hafnium-Chen), for the Rust trade example.
 
 ### Added
+- Paper trading on [sandbox.marketmaker.cc](https://sandbox.marketmaker.cc) for Binance, Bybit and OKX: `ExchangeConfig::sandbox()` in Rust, the `sandbox` option in every language package. ([#270](https://github.com/suenot/tradersdk/issues/270))
 - Rust trade example `examples/trade.rs` and `scripts/test_rust.sh` to run it against the local mock exchange, in CI too. ([#264](https://github.com/suenot/tradersdk/issues/264))
 
 ## [0.15.0] - 2026-12-27

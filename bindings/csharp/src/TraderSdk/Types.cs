@@ -89,6 +89,7 @@ internal sealed record ExchangeConfig(
     [property: JsonPropertyName("market_type")] MarketType MarketType,
     [property: JsonPropertyName("credentials")] Credentials? Credentials,
     [property: JsonPropertyName("testnet")] bool Testnet,
+    [property: JsonPropertyName("sandbox")] bool Sandbox,
     [property: JsonPropertyName("http_host")] string? HttpHost,
     [property: JsonPropertyName("ws_host")] string? WsHost,
     [property: JsonPropertyName("partner")] Partner? Partner);

@@ -42,6 +42,7 @@ public final class Exchange implements AutoCloseable {
                         .set("market_type", marketType)
                         .set("credentials", options.credentials(), Wire::fields)
                         .set("testnet", options.testnet())
+                        .set("sandbox", options.sandbox())
                         .set("http_host", options.httpHost())
                         .set("ws_host", options.wsHost())
                         .set("partner", options.partner(), Wire::fields));

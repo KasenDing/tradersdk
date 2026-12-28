@@ -27,6 +27,10 @@ pub struct ExchangeConfig {
     /// Use the test environment. An exchange without one is an error.
     #[serde(default)]
     pub testnet: bool,
+    /// Trade on paper money at sandbox.marketmaker.cc: Binance, Bybit and OKX.
+    /// The sandbox API key is also the secret, and the passphrase for OKX.
+    #[serde(default)]
+    pub sandbox: bool,
     /// Scheme and host to use instead of the REST host of the exchange.
     #[serde(default)]
     pub http_host: Option<String>,
@@ -119,6 +123,9 @@ impl ExchangeConfig {
                 Some(passphrase) => credentials.with_passphrase(passphrase),
                 None => credentials,
             });
+        }
+        if self.sandbox {
+            config = config.sandbox();
         }
         if let Some(host) = self.http_host {
             config = config.http_host(host);
