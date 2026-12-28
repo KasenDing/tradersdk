@@ -3,6 +3,8 @@
 All notable changes to TraderSDK. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [SemVer](https://semver.org/), single source `Cargo.toml` of the `tradersdk` package.
 
 ## [Unreleased]
+### Added
+- Rust trade example `examples/trade.rs` and `scripts/test_rust.sh` to run it against the local mock exchange. (#264)
 
 ## [0.15.0] - 2026-12-27
 The market data covers One Trading, a European exchange. Thank you, [@Ribeiro-MD](https://github.com/Ribeiro-MD), for adding it.

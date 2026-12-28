@@ -157,6 +157,8 @@ async fn buy(exchange: &dyn Exchange) -> ExchangeResult<()> {
 }
 ```
 
+[`examples/trade.rs`](examples/trade.rs) is a complete runnable example (ticker, order connection, account events and a market order); `./scripts/test_rust.sh` runs it on the local mock exchange without an API key.
+
 - **Sizes and prices are decimals** in coins, rounded to the rules of the instrument. An order that breaks a rule is refused before it is sent. Contracts are converted by the adapter.
 - **Every order has a client id,** yours or one that the crate makes. When the answer to an order is lost, the error is `OutcomeUnknown` and carries the id. The order is never sent twice. bitFlyer has no client ids: after a lost answer look at the open orders and the fills.
 - **Orders go over a WebSocket on Binance, Bitfinex, Bitget, Bybit, Crypto.com, Deribit, Gate, Gemini, HTX, Hyperliquid, Kraken, KuCoin, OKX and WhiteBIT.** Call `connect_orders()` at the start: it opens the connection, which then stays open and comes back by itself. While it is closed, orders go over REST, except on perpetuals of Kraken and for market orders on Gemini, which go over the WebSocket only: such an order is then refused and not sent. BingX, bitFlyer, Bithumb, LBank, MEXC, Ourbit, Phemex, Upbit, WEEX and XT take no orders over a WebSocket, so there orders go over REST. `Capability::ConnectOrders` says which is which. On MEXC perpetuals keep `account_events` running while you trade: the adapter then knows your open positions, and an exit goes out without a request before it.
