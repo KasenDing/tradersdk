@@ -3,7 +3,6 @@
 //! It needs a key. `scripts/test_rust.sh` runs it on a mock exchange.
 
 use std::env;
-use std::time::{SystemTime, UNIX_EPOCH};
 
 use anyhow::{bail, Context};
 use tradersdk::exchange::{AccountEvent, Amount, ExchangeConfig, OrderRequest};
@@ -11,12 +10,9 @@ use tradersdk::{create_exchange, Credentials, ErrorKind, MarketType, OrderSide};
 
 const SYMBOL: &str = "BTC/USDT:USDT";
 
-fn client_order_id() -> String {
-    let nanos = SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .map_or(0, |d| d.as_nanos());
-    // Letters and digits only: some exchanges refuse anything else.
-    format!("trade{:x}{:x}", std::process::id(), nanos)
+/// A variable that is set and not empty.
+fn variable(name: &str) -> Option<String> {
+    env::var(name).ok().filter(|value| !value.is_empty())
 }
 
 #[tokio::main]
@@ -27,15 +23,11 @@ async fn main() -> anyhow::Result<()> {
 
     let mut config =
         ExchangeConfig::new(MarketType::Swap).credentials(Credentials::new(api_key, api_secret));
-    if let Ok(host) = env::var("MOCK_HTTP_HOST") {
-        if !host.is_empty() {
-            config = config.http_host(host);
-        }
-    }
-    if let Ok(host) = env::var("MOCK_WS_HOST") {
-        if !host.is_empty() {
-            config = config.ws_host(host);
-        }
+    // With one host only, the order would go to the real exchange.
+    match (variable("MOCK_HTTP_HOST"), variable("MOCK_WS_HOST")) {
+        (Some(http), Some(ws)) => config = config.http_host(http).ws_host(ws),
+        (None, None) => {}
+        _ => bail!("set both MOCK_HTTP_HOST and MOCK_WS_HOST, or neither"),
     }
 
     let exchange = create_exchange(&name, config)?;
@@ -49,8 +41,10 @@ async fn main() -> anyhow::Result<()> {
     exchange.connect_orders().await?;
     let mut events = exchange.account_events(128).await?;
 
-    // An id of your own finds the order even when its answer is lost.
-    let client_id = client_order_id();
+    // An id of your own finds the order even when its answer is lost. Each
+    // exchange has its own rule for the shape of it.
+    let rule = exchange.order_rules().client_id;
+    let client_id = rule.context("no client order ids here")?.generate();
     let size = Amount::Base("0.001".parse().context("valid decimal quantity")?);
     let order = OrderRequest::market(SYMBOL, OrderSide::Buy, size).client_order_id(&client_id);
 
@@ -70,6 +64,10 @@ async fn main() -> anyhow::Result<()> {
             AccountEvent::Fill(fill) if fill.order_id == placed.order_id => {
                 println!("bought {} at {}", fill.quantity, fill.price);
                 return Ok(());
+            }
+            // The fill may be among the events that were lost.
+            AccountEvent::Reconnected => {
+                bail!("the connection was lost: look up order {}", placed.order_id)
             }
             AccountEvent::Closed(error) => return Err(error.into()),
             _ => {}
