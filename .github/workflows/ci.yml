@@ -41,6 +41,9 @@ jobs:
       - name: Contract and types of the language packages are current
         run: cargo run -p tradersdk-bindgen -- --check
 
+      - name: Rust example on the mock exchange
+        run: ./scripts/test_rust.sh
+
       - name: C program
         run: ./scripts/test_c.sh
 

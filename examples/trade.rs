@@ -15,7 +15,8 @@ fn client_order_id() -> String {
     let nanos = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .map_or(0, |d| d.as_nanos());
-    format!("trade-{:x}-{:x}", std::process::id(), nanos)
+    // Letters and digits only: some exchanges refuse anything else.
+    format!("trade{:x}{:x}", std::process::id(), nanos)
 }
 
 #[tokio::main]
