@@ -3,10 +3,17 @@
 All notable changes to TraderSDK. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [SemVer](https://semver.org/), single source `Cargo.toml` of the `tradersdk` package.
 
 ## [Unreleased]
+
+## [0.16.0] - 2026-12-29
+TraderSDK trades on paper money at sandbox.marketmaker.cc.
+
 Thank you, [@Hafnium-Chen](https://github.com/Hafnium-Chen), for the Rust trade example.
+
+New crate versions: core 0.13.0.
 
 ### Added
 - Paper trading on [sandbox.marketmaker.cc](https://sandbox.marketmaker.cc) for Binance, Bybit and OKX: `ExchangeConfig::sandbox()` in Rust, the `sandbox` option in every language package. ([#270](https://github.com/suenot/tradersdk/issues/270))
+- In C# and Java the options of an exchange have a new last field, `sandbox`. Java code that calls the full constructor of `ExchangeOptions` adds it.
 - Rust trade example `examples/trade.rs` and `scripts/test_rust.sh` to run it against the local mock exchange, in CI too. ([#264](https://github.com/suenot/tradersdk/issues/264))
 
 ## [0.15.0] - 2026-12-27

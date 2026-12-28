@@ -164,7 +164,8 @@ impl ExchangeConfig {
     /// use tradersdk_core::secret::Credentials;
     ///
     /// let config = ExchangeConfig::new(MarketType::Spot)
-    ///     .credentials(Credentials::new("mk_live_key", "mk_live_key"))
+    ///     // OKX takes the key as the passphrase too.
+    ///     .credentials(Credentials::new("mk_live_key", "mk_live_key").with_passphrase("mk_live_key"))
     ///     .sandbox();
     /// ```
     pub fn sandbox(self) -> Self {

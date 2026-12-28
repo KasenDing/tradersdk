@@ -12,7 +12,7 @@ import java.util.List;
  */
 public final class Exchange implements AutoCloseable {
     /** Version of this package and of the library that it loads. */
-    public static final String VERSION = "0.15.0";
+    public static final String VERSION = "0.16.0";
 
     private final Client client;
 
@@ -42,10 +42,10 @@ public final class Exchange implements AutoCloseable {
                         .set("market_type", marketType)
                         .set("credentials", options.credentials(), Wire::fields)
                         .set("testnet", options.testnet())
-                        .set("sandbox", options.sandbox())
                         .set("http_host", options.httpHost())
                         .set("ws_host", options.wsHost())
-                        .set("partner", options.partner(), Wire::fields));
+                        .set("partner", options.partner(), Wire::fields)
+                        .set("sandbox", options.sandbox()));
     }
 
     /** What this exchange can do. */

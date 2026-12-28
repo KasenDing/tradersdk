@@ -50,10 +50,10 @@ class Exchange(Connection):
         *,
         credentials: Optional[Credentials] = None,
         testnet: bool = False,
-        sandbox: bool = False,
         http_host: Optional[str] = None,
         ws_host: Optional[str] = None,
         partner: Optional[Partner] = None,
+        sandbox: bool = False,
     ) -> None:
         """Settings of one market of one exchange.
 
@@ -63,15 +63,15 @@ class Exchange(Connection):
             credentials: API key of an account. Public calls work without one.
             testnet: Use the test environment. An exchange without one is an
                 error.
-            sandbox: Trade on paper money at sandbox.marketmaker.cc: Binance,
-                Bybit and OKX. The sandbox API key is also the secret, and the
-                passphrase for OKX.
             http_host: Scheme and host to use instead of the REST host of the
                 exchange.
             ws_host: Scheme and host to use instead of the WebSocket host of the
                 exchange.
             partner: Broker for whom the exchange counts the orders. Only KuCoin
                 reads it.
+            sandbox: Trade on paper money at sandbox.marketmaker.cc: Binance,
+                Bybit and OKX. The sandbox API key is also the secret, and the
+                passphrase for OKX.
         """
         super().__init__(
             {
@@ -79,10 +79,10 @@ class Exchange(Connection):
                 "market_type": market_type,
                 "credentials": credentials,
                 "testnet": testnet,
-                "sandbox": sandbox,
                 "http_host": http_host,
                 "ws_host": ws_host,
                 "partner": partner,
+                "sandbox": sandbox,
             }
         )
 

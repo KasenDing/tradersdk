@@ -12,17 +12,13 @@ namespace TraderSdk;
 public sealed partial class Exchange
 {
     /// <summary>Version of this package and of the library that it loads.</summary>
-    public const string SdkVersion = "0.15.0";
+    public const string SdkVersion = "0.16.0";
 
     /// <summary>Sets up one market of one exchange. Nothing is sent yet.</summary>
     /// <param name="name">Name of the exchange, for example <c>bybit</c>.</param>
     /// <param name="marketType">Spot or perpetual swaps.</param>
     /// <param name="credentials">API key of an account. Public calls work without one.</param>
     /// <param name="testnet">Use the test environment. An exchange without one is an error.</param>
-    /// <param name="sandbox">
-    /// Trade on paper money at sandbox.marketmaker.cc: Binance, Bybit and OKX. The sandbox API key
-    /// is also the secret, and the passphrase for OKX.
-    /// </param>
     /// <param name="httpHost">
     /// Scheme and host to use instead of the REST host of the exchange.
     /// </param>
@@ -32,17 +28,21 @@ public sealed partial class Exchange
     /// <param name="partner">
     /// Broker for whom the exchange counts the orders. Only KuCoin reads it.
     /// </param>
+    /// <param name="sandbox">
+    /// Trade on paper money at sandbox.marketmaker.cc: Binance, Bybit and OKX. The sandbox API key
+    /// is also the secret, and the passphrase for OKX.
+    /// </param>
     /// <exception cref="ExchangeException">A setting is wrong.</exception>
     public Exchange(
         ExchangeName name,
         MarketType marketType,
         Credentials? credentials = null,
         bool testnet = false,
-        bool sandbox = false,
         string? httpHost = null,
         string? wsHost = null,
-        Partner? partner = null)
-        : this(new ExchangeConfig(name, marketType, credentials, testnet, sandbox, httpHost, wsHost, partner))
+        Partner? partner = null,
+        bool sandbox = false)
+        : this(new ExchangeConfig(name, marketType, credentials, testnet, httpHost, wsHost, partner, sandbox))
     {
     }
 

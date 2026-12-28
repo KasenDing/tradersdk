@@ -21,8 +21,8 @@ try (var exchange = new Exchange(ExchangeName.BYBIT, MarketType.SWAP)) {
 The package is not on Maven Central yet. Take it from the release:
 
 ```bash
-curl -LO https://github.com/suenot/tradersdk/releases/download/v0.15.0/tradersdk-0.15.0.jar
-mvn install:install-file -Dfile=tradersdk-0.15.0.jar
+curl -LO https://github.com/suenot/tradersdk/releases/download/v0.16.0/tradersdk-0.16.0.jar
+mvn install:install-file -Dfile=tradersdk-0.16.0.jar
 ```
 
 In your own project:
@@ -31,7 +31,7 @@ In your own project:
 <dependency>
   <groupId>com.tradersdk</groupId>
   <artifactId>tradersdk</artifactId>
-  <version>0.15.0</version>
+  <version>0.16.0</version>
 </dependency>
 ```
 

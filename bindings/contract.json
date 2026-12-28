@@ -1004,10 +1004,10 @@
         "market_type",
         "credentials",
         "testnet",
-        "sandbox",
         "http_host",
         "ws_host",
-        "partner"
+        "partner",
+        "sandbox"
       ],
       "required": [
         "market_type",
@@ -4266,5 +4266,5 @@
       }
     }
   ],
-  "version": "0.15.0"
+  "version": "0.16.0"
 }

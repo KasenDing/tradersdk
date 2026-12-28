@@ -37,17 +37,17 @@ export interface ExchangeOptions {
   credentials?: Credentials | null | undefined;
   /** Use the test environment. An exchange without one is an error. */
   testnet?: boolean | undefined;
-  /**
-   * Trade on paper money at sandbox.marketmaker.cc: Binance, Bybit and OKX. The
-   * sandbox API key is also the secret, and the passphrase for OKX.
-   */
-  sandbox?: boolean | undefined;
   /** Scheme and host to use instead of the REST host of the exchange. */
   http_host?: string | null | undefined;
   /** Scheme and host to use instead of the WebSocket host of the exchange. */
   ws_host?: string | null | undefined;
   /** Broker for whom the exchange counts the orders. Only KuCoin reads it. */
   partner?: Partner | null | undefined;
+  /**
+   * Trade on paper money at sandbox.marketmaker.cc: Binance, Bybit and OKX. The
+   * sandbox API key is also the secret, and the passphrase for OKX.
+   */
+  sandbox?: boolean | undefined;
 }
 
 export interface OrderBookOptions {

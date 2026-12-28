@@ -63,7 +63,8 @@ For Binance, Bybit and OKX, spot and swap, `ExchangeConfig::sandbox()` moves RES
 
 ```rust
 let config = ExchangeConfig::new(MarketType::Swap)
-    .credentials(Credentials::new(key, key))
+    // OKX asks for a passphrase: the key again.
+    .credentials(Credentials::new(key, key).with_passphrase(key))
     .sandbox();
 ```
 
@@ -392,7 +393,7 @@ async with Exchange("bybit", "swap") as exchange:
 
 Pre-1.0. The trait is stable in shape but not yet frozen — minor releases may
 break it while adapter coverage fills in. Pin a tag if that matters to you:
-`tradersdk = { git = "https://github.com/suenot/tradersdk", tag = "v0.15.0" }`.
+`tradersdk = { git = "https://github.com/suenot/tradersdk", tag = "v0.16.0" }`.
 
 ## Contributing
 

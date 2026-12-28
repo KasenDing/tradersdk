@@ -1,6 +1,6 @@
 {
   "name": "tradersdk",
-  "version": "0.15.0",
+  "version": "0.16.0",
   "description": "One API for 24 crypto exchanges: market data, orders and account streams, on a Rust core",
   "license": "MIT",
   "author": "suenot",

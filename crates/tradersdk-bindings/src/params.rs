@@ -27,10 +27,6 @@ pub struct ExchangeConfig {
     /// Use the test environment. An exchange without one is an error.
     #[serde(default)]
     pub testnet: bool,
-    /// Trade on paper money at sandbox.marketmaker.cc: Binance, Bybit and OKX.
-    /// The sandbox API key is also the secret, and the passphrase for OKX.
-    #[serde(default)]
-    pub sandbox: bool,
     /// Scheme and host to use instead of the REST host of the exchange.
     #[serde(default)]
     pub http_host: Option<String>,
@@ -40,6 +36,10 @@ pub struct ExchangeConfig {
     /// Broker for whom the exchange counts the orders. Only KuCoin reads it.
     #[serde(default, deserialize_with = "partner")]
     pub partner: Option<Partner>,
+    /// Trade on paper money at sandbox.marketmaker.cc: Binance, Bybit and OKX.
+    /// The sandbox API key is also the secret, and the passphrase for OKX.
+    #[serde(default)]
+    pub sandbox: bool,
 }
 
 /// API key of an account.
