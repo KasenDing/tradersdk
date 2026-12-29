@@ -4,6 +4,11 @@ All notable changes to TraderSDK. Format: [Keep a Changelog](https://keepachange
 
 ## [Unreleased]
 
+Thank you, [@KasenDing](https://github.com/KasenDing), for making releases survive a missing macOS runner.
+
+### Changed
+- Releases build both macOS targets on one runner, and a release that failed only because GitHub gave no runner is run again, up to five times. (#266, #272, by @KasenDing)
+
 ## [0.16.0] - 2026-12-29
 TraderSDK trades on paper money at sandbox.marketmaker.cc.
 
