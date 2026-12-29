@@ -1,0 +1,96 @@
+name: release-retry
+
+# Retries failed jobs of a release run when GitHub cancels or fails it because no hosted
+# runner was acquired. Never checks out or runs code from a pull request.
+
+on:
+  workflow_run:
+    workflows: ["release"]
+    types: [completed]
+
+permissions:
+  actions: write
+  # Needed by GITHUB_TOKEN to read check-run annotations via the Checks API.
+  checks: read
+
+jobs:
+  retry:
+    name: retry release on missing runner
+    if: >-
+      (github.event.workflow_run.conclusion == 'cancelled' ||
+       github.event.workflow_run.conclusion == 'failure') &&
+      github.event.workflow_run.run_attempt < 6
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Rerun failed jobs if every non-passing job missed a runner
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          WORKFLOW_ID: ${{ github.event.workflow_run.workflow_id }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          RUN_NUMBER: ${{ github.event.workflow_run.run_number }}
+          RUN_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          HEAD_REPO: ${{ github.event.workflow_run.head_repository.full_name }}
+          EVENT: ${{ github.event.workflow_run.event }}
+          CREATED_AT: ${{ github.event.workflow_run.created_at }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [ -n "$HEAD_BRANCH" ]; then
+            runs_json="$(gh api --method GET "repos/$REPO/actions/workflows/$WORKFLOW_ID/runs" \
+              -f branch="$HEAD_BRANCH" -f event="$EVENT" -F per_page=10)"
+            newer_run="$(jq -r \
+              --argjson run_id "$RUN_ID" \
+              --argjson run_number "$RUN_NUMBER" \
+              --arg created_at "$CREATED_AT" \
+              --arg head_branch "$HEAD_BRANCH" \
+              --arg event "$EVENT" \
+              --arg head_repo "$HEAD_REPO" \
+              '
+              [ .workflow_runs[]
+                | select(
+                    .id != $run_id
+                    and .head_branch == $head_branch
+                    and .event == $event
+                    and ($head_repo == "" or (.head_repository.full_name // "") == $head_repo)
+                    and (.run_number > $run_number or .created_at > $created_at)
+                  )
+              ] | first | .id // empty
+              ' <<< "$runs_json")"
+            if [ -n "$newer_run" ]; then
+              echo "Run $RUN_ID is superseded by newer run $newer_run; skipping retry."
+              exit 0
+            fi
+          fi
+
+          jobs_json="$(gh api --paginate "repos/$REPO/actions/runs/$RUN_ID/attempts/$RUN_ATTEMPT/jobs?per_page=100" \
+            | jq -s '[.[].jobs[]]')"
+
+          mapfile -t failed_jobs < <(jq -r '
+            .[]
+            | select(.conclusion != "success" and .conclusion != "skipped" and .conclusion != "neutral")
+            | "\(.id)\t\(.conclusion // "unknown")\t\(.name)"
+          ' <<< "$jobs_json")
+
+          if [ "${#failed_jobs[@]}" -eq 0 ]; then
+            echo "Run $RUN_ID attempt $RUN_ATTEMPT has no non-passing jobs; skipping retry."
+            exit 0
+          fi
+
+          for entry in "${failed_jobs[@]}"; do
+            IFS=$'\t' read -r job_id job_conclusion job_name <<< "$entry"
+            annotations_json="$(gh api --paginate "repos/$REPO/check-runs/$job_id/annotations" \
+              | jq -s 'add // []')"
+            has_runner_msg="$(jq -r \
+              'any(.[]; (.message // "") | contains("The job was not acquired by Runner"))' \
+              <<< "$annotations_json")"
+            if [ "$has_runner_msg" != "true" ]; then
+              echo "Job $job_id ($job_name, conclusion=$job_conclusion) does not have the missing-runner annotation; skipping retry."
+              exit 0
+            fi
+          done
+
+          echo "All ${#failed_jobs[@]} non-passing job(s) missed a runner; rerunning failed jobs for run $RUN_ID (attempt $RUN_ATTEMPT)."
+          gh run rerun "$RUN_ID" --repo "$REPO" --failed

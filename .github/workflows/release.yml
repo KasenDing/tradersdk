@@ -9,6 +9,7 @@ on:
   pull_request:
     paths:
       - .github/workflows/release.yml
+      - .github/workflows/release-retry.yml
       - scripts/build_native.sh
       - scripts/licenses.sh
       - scripts/licenses/**
@@ -61,7 +62,7 @@ jobs:
           if-no-files-found: error
 
   native:
-    name: build ${{ matrix.platform }}
+    name: build ${{ matrix.name || matrix.platform }}
     needs: prepare
     strategy:
       fail-fast: false
@@ -74,11 +75,12 @@ jobs:
           - platform: linux-arm64
             runner: ubuntu-24.04-arm
             container: quay.io/pypa/manylinux_2_28_aarch64
-          - platform: osx-arm64
+          # Build both macOS targets on one macos-26 runner to use one fewer macOS arm64 machine.
+          - name: osx
+            platform: osx-arm64
+            second_platform: osx-x64
+            second_target: x86_64-apple-darwin
             runner: macos-26
-          - platform: osx-x64
-            runner: macos-26
-            target: x86_64-apple-darwin
           - platform: win-x64
             runner: windows-2025
     runs-on: ${{ matrix.runner }}
@@ -93,14 +95,29 @@ jobs:
         run: |
           curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal
           echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
-      - if: matrix.target
-        run: rustup target add ${{ matrix.target }}
       - run: scripts/build_native.sh ${{ matrix.platform }}
       - uses: actions/upload-artifact@v7
         with:
           name: native-${{ matrix.platform }}
           path: |
             native/${{ matrix.platform }}
+            dist
+          if-no-files-found: error
+      - name: Build ${{ matrix.second_platform }}
+        if: matrix.second_platform
+        env:
+          SECOND_PLATFORM: ${{ matrix.second_platform }}
+          SECOND_TARGET: ${{ matrix.second_target }}
+        run: |
+          rm -rf dist
+          rustup target add "$SECOND_TARGET"
+          scripts/build_native.sh "$SECOND_PLATFORM"
+      - uses: actions/upload-artifact@v7
+        if: matrix.second_platform
+        with:
+          name: native-${{ matrix.second_platform }}
+          path: |
+            native/${{ matrix.second_platform }}
             dist
           if-no-files-found: error
 
